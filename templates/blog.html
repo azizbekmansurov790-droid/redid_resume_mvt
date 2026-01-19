@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row d-flex">
+            {% for blog in blogs %}
+            <div class="col-md-4 d-flex ftco-animate">
+                <div class="blog-entry justify-content-end">
+                    <a href="{% url 'blog_detail' blog.pk %}" class="block-20" style="background-image: url('{{ blog.image.url }}');">
+                    </a>
+                    <div class="text p-4 float-right d-block">
+                        <div class="topper d-flex align-items-center">
+                            <div class="one py-2 pl-3 pr-1 align-self-stretch">
+                                <span class="day">{{ blog.created_at|date:"d" }}</span>
+                            </div>
+                            <div class="two pl-0 pr-3 py-2 align-self-stretch">
+                                <span class="yr">{{ blog.created_at|date:"Y" }}</span>
+                                <span class="mos">{{ blog.created_at|date:"F" }}</span>
+                            </div>
+                        </div>
+                        <h3 class="heading mb-3"><a href="{% url 'blog_detail' blog.pk %}">{{ blog.title }}</a></h3>
+                        <p>{{ blog.content|truncatewords:15 }}</p>
+                        <p><a href="{% url 'blog_detail' blog.pk %}" class="btn-custom"><span class="ion-ios-arrow-round-forward mr-3"></span>Read more</a></p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Pagination -->
+        <div class="row mt-5">
+            <div class="col text-center">
+                <div class="block-27">
+                    <ul>
+                        {% if blogs.has_previous %}
+                        <li><a href="?page={{ blogs.previous_page_number }}">&lt;</a></li>
+                        {% endif %}
+
+                        {% for num in blogs.paginator.page_range %}
+                            {% if blogs.number == num %}
+                            <li class="active"><span>{{ num }}</span></li>
+                            {% else %}
+                            <li><a href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if blogs.has_next %}
+                        <li><a href="?page={{ blogs.next_page_number }}">&gt;</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

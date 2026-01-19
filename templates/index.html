@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="ftco-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                {% if blogs %}
+                    {% for blog in blogs %}
+                    <div class="case">
+                        <div class="row">
+                            <div class="col-md-6 col-lg-6 col-xl-8 d-flex">
+                                <a href="{% url 'blog_detail' blog.id %}" class="img w-100 mb-3 mb-md-0"
+                                   style="background-image: url({{ blog.image.url }});"></a>
+                            </div>
+                            <div class="col-md-6 col-lg-6 col-xl-4 d-flex">
+                                <div class="text w-100 pl-md-3">
+                                    <span class="subheading">{{ blog.hom_i_work|default:"Article" }}</span>
+                                    <h2><a href="{% url 'blog_detail' blog.id %}">{{ blog.title }}</a></h2>
+                                    <ul class="media-social list-unstyled">
+                                        <li class="ftco-animate"><a href="#"><span class="icon-twitter"></span></a></li>
+                                        <li class="ftco-animate"><a href="#"><span class="icon-facebook"></span></a></li>
+                                        <li class="ftco-animate"><a href="#"><span class="icon-instagram"></span></a></li>
+                                    </ul>
+                                    <div class="meta">
+                                        <p class="mb-0">
+                                            <a href="#">{{ blog.create_date|date:"m/d/Y" }}</a> |
+                                            <a href="#">{{ blog.description|truncatewords:3 }}</a>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-info">
+                        <h4>Hali blog mavjud emas</h4>
+                        <p>Admin paneldan blog qo'shing!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        {% if blogs.has_other_pages %}
+        <div class="row mt-5">
+            <div class="col text-center">
+                <div class="block-27">
+                    <ul>
+                        {% if blogs.has_previous %}
+                        <li><a href="?page={{ blogs.previous_page_number }}">&lt;</a></li>
+                        {% endif %}
+
+                        {% for num in blogs.paginator.page_range %}
+                            {% if blogs.number == num %}
+                            <li class="active"><span>{{ num }}</span></li>
+                            {% else %}
+                            <li><a href="?page={{ num }}">{{ num }}</a></li>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% if blogs.has_next %}
+                        <li><a href="?page={{ blogs.next_page_number }}">&gt;</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
